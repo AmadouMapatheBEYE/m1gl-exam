@@ -1,0 +1,73 @@
+<div class="app erp-theme">
+  <header class="header">
+    <div class="header-left">
+      <span class="app-icon">⚙️</span>
+      <div>
+        <h1>Application <span class="accent">ERP</span></h1>
+        <small>Enterprise Resource Planning</small>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user-badge">
+        <span>{{ firstName }} {{ lastName }}</span>
+        <em>{{ email }}</em>
+      </div>
+      <button class="btn-refresh" (click)="chargerDonnees()">↻ Actualiser</button>
+      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+      <a href="http://localhost:4200" class="btn-portail">← Portail</a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="sso-banner">
+      ✅ Connecté via SSO Keycloak — données en temps réel depuis <strong>ServiceERP :5169</strong>
+    </div>
+
+    <div class="error-banner" *ngIf="error()">
+      ⚠️ {{ error() }}
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" *ngIf="stats()">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats()!.totalProduits }}</div>
+        <div class="stat-label">Produits actifs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats()!.totalCommandes }}</div>
+        <div class="stat-label">Commandes</div>
+      </div>
+      <div class="stat-card warning" *ngIf="stats()!.stockFaible > 0">
+        <div class="stat-value">{{ stats()!.stockFaible }}</div>
+        <div class="stat-label">Stock faible</div>
+      </div>
+    </div>
+
+    <div class="loading" *ngIf="loading()">Chargement des données...</div>
+
+    <!-- Catalogue produits -->
+    <section class="section" *ngIf="!loading() && !error()">
+      <h2>Catalogue produits <span class="count">({{ produits().length }})</span></h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Référence</th><th>Nom</th><th>Catégorie</th><th>Prix HT</th><th>Stock</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of produits()">
+              <td><code>{{ p.reference }}</code></td>
+              <td>{{ p.nom }}</td>
+              <td>{{ p.categorie ?? '—' }}</td>
+              <td>{{ p.prixHt | number:'1.2-2' }} €</td>
+              <td>
+                <span class="badge" [class.low]="stockFaible(p)">{{ p.stock }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>

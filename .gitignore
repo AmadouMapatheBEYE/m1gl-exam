@@ -1,0 +1,19 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Visual Studio Code
+.vscode/
+
+# Fichiers utilisateurs
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Packages
+packages/
+
+# Logs
+*.log

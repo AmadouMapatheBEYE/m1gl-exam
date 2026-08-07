@@ -1,0 +1,6 @@
+@backendM1GL_HostAddress = http://localhost:5167
+
+GET {{backendM1GL_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

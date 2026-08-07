@@ -1,0 +1,133 @@
+/* ─────────────────────────────────────────────────────────
+   Thème M1GL — Page de connexion Keycloak
+   ───────────────────────────────────────────────────────── */
+
+/* Fond dégradé M1GL */
+body {
+  background: linear-gradient(135deg, #0d1b2a 0%, #1a1a2e 40%, #16213e 70%, #0f3460 100%) !important;
+  background-attachment: fixed !important;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Supprimer le fond polygonal par défaut */
+#kc-header {
+  background: transparent !important;
+}
+
+/* Titre en haut */
+#kc-header-wrapper {
+  color: #ffffff !important;
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  padding: 2rem 0 !important;
+}
+
+/* Carte de connexion */
+#kc-form-wrapper,
+.card-pf,
+.login-pf-page .card-pf {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
+  border: none !important;
+  padding: 2rem !important;
+}
+
+/* Titre "Sign in to your account" */
+#kc-page-title,
+.login-pf-page h1 {
+  color: #1a1a2e !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Labels */
+.pf-v5-c-form__label,
+label {
+  color: #444 !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+}
+
+/* Champs de saisie */
+.pf-v5-c-form-control,
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  border: 1.5px solid #ddd !important;
+  border-radius: 8px !important;
+  padding: 0.6rem 0.9rem !important;
+  font-size: 0.95rem !important;
+  transition: border-color 0.2s !important;
+}
+
+.pf-v5-c-form-control:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #0f3460 !important;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.15) !important;
+  outline: none !important;
+}
+
+/* Bouton Sign In */
+#kc-login,
+input[type="submit"],
+.pf-v5-c-button--primary {
+  background: linear-gradient(135deg, #0f3460, #1a1a2e) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  padding: 0.75rem !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  transition: opacity 0.2s, transform 0.1s !important;
+  letter-spacing: 0.03em !important;
+}
+
+#kc-login:hover,
+input[type="submit"]:hover {
+  opacity: 0.9 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Lien "Forgot password" */
+#kc-form-options a,
+.pf-v5-c-button--link {
+  color: #0f3460 !important;
+  font-size: 0.85rem !important;
+}
+
+/* Badge M1GL sous le titre */
+#kc-header-wrapper::after {
+  content: 'SSO Platform';
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.25rem;
+}
+
+/* Alertes d'erreur */
+.pf-v5-c-alert--danger,
+.alert-error {
+  background: #fff0f0 !important;
+  border-left: 4px solid #e94560 !important;
+  border-radius: 8px !important;
+  color: #c00 !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #kc-form-wrapper,
+  .card-pf {
+    margin: 1rem !important;
+    padding: 1.5rem !important;
+  }
+}

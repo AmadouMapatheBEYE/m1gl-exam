@@ -1,0 +1,177 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+}
+
+.portail {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(0,0,0,.3);
+
+  &-left {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+
+    .logo { font-size: 2rem; }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      .brand { color: #e94560; }
+    }
+  }
+
+  &-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e94560;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .9rem;
+  }
+
+  .user-details {
+    display: flex;
+    flex-direction: column;
+    strong { font-size: .95rem; }
+    small { font-size: .75rem; opacity: .8; }
+  }
+}
+
+.btn-logout {
+  padding: .5rem 1.2rem;
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .875rem;
+  transition: all .2s;
+
+  &:hover {
+    background: #e94560;
+    border-color: #e94560;
+  }
+}
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  padding: 2.5rem 2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.welcome {
+  margin-bottom: 2rem;
+  h2 { font-size: 1.8rem; margin-bottom: .5rem; }
+  p { color: #555; margin-bottom: .75rem; }
+}
+
+.roles-badges {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: .25rem .75rem;
+  background: #e94560;
+  color: white;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ── Apps Grid ── */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.app-card {
+  --accent: #333;
+  background: white;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  border-top: 4px solid var(--accent);
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+  }
+
+  .app-icon { font-size: 2.5rem; }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  p { font-size: .875rem; color: #666; }
+
+  .arrow {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: var(--accent);
+    opacity: .5;
+  }
+}
+
+/* ── SSO Info ── */
+.sso-info {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+
+  h3 { margin-bottom: .5rem; color: #2e7d32; }
+  p { color: #388e3c; font-size: .9rem; line-height: 1.6; }
+}

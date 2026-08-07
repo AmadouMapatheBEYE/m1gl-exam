@@ -1,0 +1,76 @@
+<div class="app crm-theme">
+  <header class="header">
+    <div class="header-left">
+      <span class="app-icon">🤝</span>
+      <div>
+        <h1>Application <span class="accent">CRM</span></h1>
+        <small>Customer Relationship Management</small>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user-badge">
+        <span>{{ firstName }} {{ lastName }}</span>
+        <em>{{ email }}</em>
+      </div>
+      <button class="btn-refresh" (click)="chargerDonnees()">↻ Actualiser</button>
+      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+      <a href="http://localhost:4200" class="btn-portail">← Portail</a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="sso-banner">
+      ✅ Connecté via SSO Keycloak — données en temps réel depuis <strong>ServiceCRM :5170</strong>
+    </div>
+
+    <div class="error-banner" *ngIf="error()">
+      ⚠️ {{ error() }}
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" *ngIf="stats()">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats()!.totalClients }}</div>
+        <div class="stat-label">Total clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats()!.chiffreAffaires | number:'1.0-0' }} $</div>
+        <div class="stat-label">Chiffre d'affaires</div>
+      </div>
+      <div class="stat-card" *ngFor="let t of stats()!.parType">
+        <div class="stat-value">{{ t.count }}</div>
+        <div class="stat-label">{{ t.type }}</div>
+      </div>
+    </div>
+
+    <div class="loading" *ngIf="loading()">Chargement des données...</div>
+
+    <!-- Clients -->
+    <section class="section" *ngIf="!loading() && !error()">
+      <h2>Comptes clients <span class="count">({{ clients().length }})</span></h2>
+      <div class="cards-grid">
+        <div class="contact-card" *ngFor="let c of clients()">
+          <div class="card-header">
+            <span class="company-icon">🏢</span>
+            <div>
+              <h3>{{ c.nom }}</h3>
+              <small>{{ c.email ?? '—' }}</small>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="status"
+              [class.client]="c.typeClient === 'client'"
+              [class.prospect]="c.typeClient === 'prospect'"
+              [class.vip]="c.typeClient === 'vip'"
+              [class.nego]="c.typeClient === 'inactif'">
+              {{ c.typeClient }}
+            </span>
+            <span class="value">{{ c.chiffreAffaires | number:'1.0-0' }} $</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

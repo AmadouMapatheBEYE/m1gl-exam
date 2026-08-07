@@ -1,0 +1,31 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "M1GL App DB",
+      "Group": "M1GL",
+      "Host": "host.docker.internal",
+      "Port": 5433,
+      "MaintenanceDB": "m1gl_app",
+      "Username": "m1gl",
+      "SSLMode": "prefer"
+    },
+    "2": {
+      "Name": "M1GL DataWarehouse",
+      "Group": "M1GL",
+      "Host": "host.docker.internal",
+      "Port": 5434,
+      "MaintenanceDB": "m1gl_dw",
+      "Username": "m1gl_dw",
+      "SSLMode": "prefer"
+    },
+    "3": {
+      "Name": "Keycloak DB",
+      "Group": "M1GL",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "keycloak",
+      "Username": "keycloak",
+      "SSLMode": "prefer"
+    }
+  }
+}

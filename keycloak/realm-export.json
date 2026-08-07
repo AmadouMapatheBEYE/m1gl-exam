@@ -1,0 +1,160 @@
+{
+  "realm": "M1GL",
+  "enabled": true,
+  "displayName": "M1GL SSO",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+
+  "clients": [
+    {
+      "clientId": "portail-sso",
+      "name": "Portail SSO",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "app-rh",
+      "name": "Application RH",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "http://localhost:4201/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4201"
+      ],
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "app-erp",
+      "name": "Application ERP",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "http://localhost:4202/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4202"
+      ],
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "app-crm",
+      "name": "Application CRM",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "http://localhost:4203/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4203"
+      ],
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "backend-api",
+      "name": "Backend API",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect"
+    }
+  ],
+
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Utilisateur standard"
+      },
+      {
+        "name": "admin",
+        "description": "Administrateur"
+      },
+      {
+        "name": "rh",
+        "description": "Accès Application RH"
+      },
+      {
+        "name": "erp",
+        "description": "Accès Application ERP"
+      },
+      {
+        "name": "crm",
+        "description": "Accès Application CRM"
+      }
+    ]
+  },
+
+  "users": [
+    {
+      "username": "alice",
+      "email": "alice@m1gl.local",
+      "firstName": "Alice",
+      "lastName": "Dupont",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["user", "rh", "erp", "crm"]
+    },
+    {
+      "username": "admin",
+      "email": "admin@m1gl.local",
+      "firstName": "Admin",
+      "lastName": "M1GL",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["user", "admin", "rh", "erp", "crm"]
+    }
+  ]
+}

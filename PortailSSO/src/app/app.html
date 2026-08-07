@@ -1,0 +1,55 @@
+<div class="portail">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">🔐</span>
+      <h1>Portail SSO <span class="brand">M1GL</span></h1>
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <span class="avatar">{{ initials }}</span>
+        <div class="user-details">
+          <strong>{{ firstName }} {{ lastName }}</strong>
+          <small>{{ email }}</small>
+        </div>
+      </div>
+      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="welcome">
+      <h2>Bienvenue, {{ firstName }} !</h2>
+      <p>Vous êtes connecté via <strong>Keycloak SSO</strong>. Accédez à vos applications ci-dessous.</p>
+      <div class="roles-badges">
+        <span class="badge" *ngFor="let role of roles">{{ role }}</span>
+      </div>
+    </div>
+
+    <div class="apps-grid">
+      <a
+        *ngFor="let app of apps"
+        [href]="app.url"
+        target="_blank"
+        class="app-card"
+        [style.--accent]="app.color"
+      >
+        <span class="app-icon">{{ app.icon }}</span>
+        <h3>{{ app.name }}</h3>
+        <p>Ouvrir dans un nouvel onglet</p>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="sso-info">
+      <h3>✅ Single Sign-On actif</h3>
+      <p>
+        En cliquant sur une application, vous y serez <strong>connecté automatiquement</strong>
+        grâce au SSO Keycloak. La déconnexion ici vous déconnecte de <em>toutes</em> les applications.
+      </p>
+    </div>
+  </main>
+
+</div>
